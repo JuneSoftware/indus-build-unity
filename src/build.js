@@ -24,6 +24,7 @@ async function run() {
         const buildCustomPlatform = core.getInput('build-custom-platform');
         const buildEnvironment = core.getInput('build-environment');
         const buildMethod = core.getInput('build-method');
+        const quit = core.getInput('quit');
         const noGraphics = core.getInput('no-graphics');
         const buildConfigPath = core.getInput('build-config');
 
@@ -82,7 +83,8 @@ async function run() {
             let prefix = ``;
             if (process.platform === 'win32') 
                 prefix = `cmd /c `
-            await exec.exec(`${prefix}${unityCmd} -quit -batchmode -logFile "-" ${buildArgs} -executeMethod "${buildMethod}"`);
+            const quitArg = quit.toUpperCase() === 'FALSE' ? '' : ' -quit';
+            await exec.exec(`${prefix}${unityCmd}${quitArg} -batchmode -logFile "-" ${buildArgs} -executeMethod "${buildMethod}"`);
         }
         else
             core.setFailed('Build Method is not provided');

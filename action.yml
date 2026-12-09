@@ -50,6 +50,10 @@ inputs:
   build-environment:
     description: Build Environment
     required: true
+  quit:
+    description: Quit Unity after executing the build method
+    required: false
+    default: 'true'
   no-graphics:
     description: Unity doesn't initialize the graphics device
     required: false
